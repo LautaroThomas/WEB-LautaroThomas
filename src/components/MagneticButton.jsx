@@ -8,6 +8,7 @@ export default function MagneticButton({ children, strength = 0.28, className = 
   const sy = useSpring(y, { stiffness: 220, damping: 16, mass: 0.4 });
 
   const onMove = (e) => {
+    if (e.pointerType !== "mouse") return; // en celular no se mueve con el dedo
     const r = e.currentTarget.getBoundingClientRect();
     x.set((e.clientX - (r.left + r.width / 2)) * strength);
     y.set((e.clientY - (r.top + r.height / 2)) * strength);

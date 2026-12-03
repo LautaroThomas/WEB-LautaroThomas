@@ -125,6 +125,7 @@ h1, h2, h3, p { margin: 0; }
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh; /* altura visible real en Safari de iPhone */
   padding: 80px 24px 0;
   display: flex; flex-direction: column;
   overflow: hidden;

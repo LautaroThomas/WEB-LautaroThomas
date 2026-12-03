@@ -25,6 +25,7 @@ const MAX_TILT = 6; // grados
 
 // Inclinación 3D según la posición del mouse sobre la tarjeta
 const onTilt = (e) => {
+  if (e.pointerType !== "mouse") return; // sin inclinación al tocar en celular
   const card = e.currentTarget;
   const r = card.getBoundingClientRect();
   const px = (e.clientX - r.left) / r.width - 0.5;
